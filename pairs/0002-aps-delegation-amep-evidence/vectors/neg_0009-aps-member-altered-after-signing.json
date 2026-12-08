@@ -185,13 +185,13 @@
      "depth": 1
     },
     "x-aps": {
-     "delegation_id": "sha256:00d8e046fcb357598749b437e983c44040bb7c2e72309a04a9e3d73cdf4cae06"
+     "delegation_id": "sha256:12bf46f97b98e44bd667bd3d01d8911db428d469c2839b44f0449c153352fe6a"
     },
     "proof": {
      "kid": "aps-import",
      "alg": "Ed25519",
      "v": 2,
-     "sig": "7a0720eed1a93c714c06ed6eb5a708fbb5642caa729e6783b2ac4a3977c837750a68a4af13ea1e5deabca970d875764dc5dbabb78c82234973bc5aea7c605908"
+     "sig": "c918e82b0da05cf2a8541d6e71d971fc382368ed368e34f8a928e4e16d5fbb59c80a1d39172176763617a1a5c383316f114f67275d119068e84e40751d34db0c"
     }
    },
    {

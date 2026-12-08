@@ -139,8 +139,14 @@ def instant(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+VENDORED = json.loads((HERE / "vendor/aac-aps-conformance-suite-d9ede57/chain.json").read_text(encoding="utf-8"))["verification_keys"]
+
+
 def check_criterion(v: dict) -> None:
-    chain, keys, packet = v["aps_chain"], v["aps_verification_keys"], v["amep_packet"]
+    # the APS keys are the vendored chain's, pinned in code (kenneives, #14): a vector can't bring its own
+    chain, keys, packet = v["aps_chain"], VENDORED, v["amep_packet"]
+    if v.get("aps_verification_keys") != VENDORED:
+        raise Reject("malformed_input")
     # 1. APS signatures
     for m in chain:
         pub = keys.get(m["verification_method"])

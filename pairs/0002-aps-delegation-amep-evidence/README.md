@@ -1,6 +1,6 @@
 # Pair 0002: an APS AuthorityDelegationV1 chain carried as AMEP evidence
 
-**Status: proposed (issue #12). Author run only so far. GOVERNANCE rule 1 needs reruns from the published bytes by two committers other than the author. kenneives has offered one.**
+**Status: proposed (issue #12). Rerun from the published bytes by one committer other than the author (kenneives, with a verifier he wrote from this README), 11/11. GOVERNANCE rule 1 needs one more.**
 
 ## Criterion
 
@@ -24,10 +24,12 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
 | Run | By | Independent of the author? | Result |
 |---|---|---|---|
 | `python3 -I verify.py`, macOS, Python 3.11.8 and 3.9.6, 8 Dec 2026 | stafordtituss | No (author run) | 11/11 vectors match `MANIFEST.json`; both verdicts and all 4 reasons exercised |
+| A separate verifier written from this README (JCS via the `rfc8785` package, Ed25519 via `cryptography`), at `d8ae231`, 8 Dec 2026 ([comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/14#issuecomment-7501281569)) | kenneives | Yes | 11/11 match `MANIFEST.json`, both verdicts and all 4 reasons; vendored chain byte-identical to the AAC corpus at `d9ede57` |
 
 ## What a verifier checks
 
 `verify.py` uses the Python standard library only (3.9 or later) and has no network access. The RFC 8785 and Ed25519 code is pair 0001's, unchanged. For each vector, in order:
+0. The vector's `aps_verification_keys` equal the vendored chain's keys. The keys are pinned in code, so a vector can't bring its own.
 1. Every APS member's Ed25519 signature verifies over `"APS-AUTHORITY-DELEGATION-SIGNATURE-V1" || 0x00 || JCS(member without signature)`, under the key published for its `verification_method`.
 2. Every AMEP grant's `x-aps.delegation_id` is the recomputed id of an APS member: `"sha256:" || hex(SHA-256("APS-AUTHORITY-DELEGATION-ID-V1" || 0x00 || JCS(member without delegation_id and signature)))`.
 3. The AMEP grants follow the chain one to one, in order. The mandate references member 0, and each AMEP delegation references the next member and names the previous grant as its `parent`.
@@ -35,6 +37,8 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
    - **Actions:** exact string match against `scope.grants`. APS scope profiles may define a hierarchy (`aps-hierarchical-v1`); this pair doesn't interpret it, so a narrower sub-scope counts as wider. That limit is stated, not hidden.
    - **Window:** AMEP `nbf` ≥ `time.not_before` and AMEP `exp` ≤ `time.not_after`, as instants. A missing bound is unbounded, so it counts as wider.
    - **Depth:** AMEP `depth` ≤ `depth.remaining`. A missing depth counts as wider.
+   - **Empty actions:** a grant with no actions is within any member. It authorizes nothing, so nothing is widened.
+   - **APS facets:** an APS member without `time.not_before`, `time.not_after` or `depth.remaining` is malformed APS (draft -04 requires all seven facets). The verifier reports it as `malformed_input`, not as a criterion result.
 
 ## Vectors
 
@@ -48,7 +52,7 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
 | `neg_0006-carrier-starts-earlier` | REJECT | `widens_authority` | **preserved** |
 | `neg_0007-carrier-adds-depth` | REJECT | `widens_authority` | violated (I1) |
 | `neg_0008-reference-does-not-recompute` | REJECT | `reference_mismatch` | **preserved** |
-| `neg_0009-aps-member-altered-after-signing` | REJECT | `aps_signature_invalid` | violated (I1) |
+| `neg_0009-aps-member-altered-after-signing` | REJECT | `aps_signature_invalid` | violated (I1). The AMEP grant cites the altered member's recomputed id, so the signature is the only fault. |
 | `neg_0010-parent-link-skips-a-member` | REJECT | `chain_order_mismatch` | **preserved** |
 | `neg_0011-middle-member-omitted` | REJECT | `chain_order_mismatch` | **preserved** |
 
@@ -63,6 +67,7 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
 - **Scope hierarchy:** actions compare exactly (see above). A hierarchy-aware comparison belongs to the APS side and is out of scope.
 - **Facets not covered:** APS's spend, reputation, values and reversibility facets have no counterpart in AMEP's grant here. They are not compared, so this pair says nothing about them. AMEP resources are not compared either, since APS's scope has no resource facet separate from its grants.
 - **Chain:** one APS chain, three members, all valid at the corpus's `now`. Revocation is exercised only as AMEP evidence (`pos_0002`), not by the criterion.
+- **Not compared (from kenneives's rerun):** the AMEP grant's `principal`, `subject_agent` and `delegate` against the APS `issuer` and `subject`, and the APS records' own `parent_delegation_id` links. Both hold in all 11 vectors. Negatives for a swapped subject and a truncated leaf are candidates for a later revision.
 
 ## Regenerating
 

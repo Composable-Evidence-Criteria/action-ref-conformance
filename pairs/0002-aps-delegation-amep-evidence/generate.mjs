@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const amepRoot = resolve(process.argv[process.argv.indexOf("--amep") + 1]);
-const { Key, keyset, sdk, verifyPacket } = await import("file://" + join(amepRoot, "packages/js/src/index.mjs"));
+const { Key, keyset, sdk, verifyPacket, canon } = await import("file://" + join(amepRoot, "packages/js/src/index.mjs"));
 const CHAIN = JSON.parse(readFileSync(join(here, "vendor/aac-aps-conformance-suite-d9ede57/chain.json"), "utf8"));
 const aps = CHAIN.chain, NOW = CHAIN.now;
 
@@ -42,7 +42,11 @@ function vector(id, { members = [0, 1, 2], overrides = {}, apsEdit = null, revok
   const chain = JSON.parse(JSON.stringify(aps));
   if (apsEdit) apsEdit(chain);
   const ids = members.map((m, k) => (k === 0 ? "m-root" : `d-${m}`));
-  const grants = members.map((m, k) => sign(IMPORT, grantOf(chain[m], k, ids, overrides[m] ?? {})));
+  const apsId = d => "sha256:" + createHash("sha256").update(Buffer.concat([Buffer.from("APS-AUTHORITY-DELEGATION-ID-V1"), Buffer.from([0]),
+    Buffer.from(canon(Object.fromEntries(Object.entries(d).filter(([k]) => k !== "delegation_id" && k !== "signature"))), "utf8")])).digest("hex");
+  const resolved = Object.fromEntries(Object.entries(overrides).map(([m, o]) => [m, o.__refOf !== undefined
+    ? Object.fromEntries([...Object.entries(o).filter(([k]) => k !== "__refOf"), ["__ref", apsId(chain[o.__refOf])]]) : o]));
+  const grants = members.map((m, k) => sign(IMPORT, grantOf(chain[m], k, ids, resolved[m] ?? {})));
   const leaf = chain[members.at(-1)];
   const objs = [...grants];
   if (revokeRoot) objs.push(sign(IMPORT, { kind: "status", target: "m-root", as_of: NOW, revoked_at: NOW }));
@@ -61,7 +65,9 @@ const cases = [
   ["neg_0006-carrier-starts-earlier", { overrides: { 1: { nbf: "2026-09-20T10:30:00.000Z" } } }, "REJECT", "widens_authority"],
   ["neg_0007-carrier-adds-depth", { overrides: { 1: { depth: 2 } } }, "REJECT", "widens_authority"],
   ["neg_0008-reference-does-not-recompute", { overrides: { 1: { __ref: "sha256:" + "0".repeat(64) } } }, "REJECT", "reference_mismatch"],
-  ["neg_0009-aps-member-altered-after-signing", { apsEdit: c => { c[1].authority.scope.grants = ["calendar:write", "calendar:delete"]; } }, "REJECT", "aps_signature_invalid"],
+  // the altered member's id is recomputed and cited, so only its signature fails (kenneives, #14)
+  ["neg_0009-aps-member-altered-after-signing", { apsEdit: c => { c[1].authority.scope.grants = ["calendar:write", "calendar:delete"]; },
+    overrides: { 1: { __refOf: 1 } } }, "REJECT", "aps_signature_invalid"],
   ["neg_0010-parent-link-skips-a-member", { overrides: { 2: { __parent: "m-root" } } }, "REJECT", "chain_order_mismatch"],
   ["neg_0011-middle-member-omitted", { members: [0, 2] }, "REJECT", "chain_order_mismatch"],
 ];
