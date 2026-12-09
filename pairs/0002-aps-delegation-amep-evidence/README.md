@@ -29,7 +29,7 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
 ## What a verifier checks
 
 `verify.py` uses the Python standard library only (3.9 or later) and has no network access. The RFC 8785 and Ed25519 code is pair 0001's, unchanged. For each vector, in order:
-0. The vector's `aps_verification_keys` equal the vendored chain's keys. The keys are pinned in code, so a vector can't bring its own.
+0. The vector's `aps_verification_keys` equal the vendored chain's keys. The keys are pinned in code, so a vector can't bring its own. Keys that differ are reported as `malformed_input`, not as a criterion result.
 1. Every APS member's Ed25519 signature verifies over `"APS-AUTHORITY-DELEGATION-SIGNATURE-V1" || 0x00 || JCS(member without signature)`, under the key published for its `verification_method`.
 2. Every AMEP grant's `x-aps.delegation_id` is the recomputed id of an APS member: `"sha256:" || hex(SHA-256("APS-AUTHORITY-DELEGATION-ID-V1" || 0x00 || JCS(member without delegation_id and signature)))`.
 3. The AMEP grants follow the chain one to one, in order. The mandate references member 0, and each AMEP delegation references the next member and names the previous grant as its `parent`.
