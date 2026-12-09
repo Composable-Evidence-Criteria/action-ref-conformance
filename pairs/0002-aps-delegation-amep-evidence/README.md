@@ -25,6 +25,7 @@ The run that recomputes this chain's bytes and evaluates it as AMEP evidence is 
 |---|---|---|---|
 | `python3 -I verify.py`, macOS, Python 3.11.8 and 3.9.6, 8 Dec 2026 | stafordtituss | No (author run) | 11/11 vectors match `MANIFEST.json`; both verdicts and all 4 reasons exercised |
 | A separate verifier written from this README (JCS via the `rfc8785` package, Ed25519 via `cryptography`), at `d8ae231`, 8 Dec 2026 ([comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/14#issuecomment-7501281569)) | kenneives | Yes | 11/11 match `MANIFEST.json`, both verdicts and all 4 reasons; vendored chain byte-identical to the AAC corpus at `d9ede57` |
+| The same separate verifier, at `dc47f08`, 8 Dec 2026 ([comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/14#issuecomment-7501825658)) | kenneives | Yes | 11/11 still match. Against `d8ae231`, only `neg_0009`, `verify.py`, `generate.mjs` and the READMEs changed; `neg_0009` now fails on the signature alone, and the README's rules (pinned keys, malformed APS facets, empty actions) match his verifier |
 
 ## What a verifier checks
 
