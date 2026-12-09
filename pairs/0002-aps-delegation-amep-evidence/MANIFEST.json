@@ -1,0 +1,79 @@
+{
+ "pair": "0002-aps-delegation-amep-evidence",
+ "criterion": "The AMEP evidence references each APS delegation by a delegation_id that recomputes from the APS record, in the same chain order. It never re-asserts authority beyond it: each AMEP grant's actions, validity window and depth stay within the APS member it references.",
+ "reject_reasons": {
+  "aps_signature_invalid": "an APS member's Ed25519 signature does not verify under the key published for its verification_method",
+  "reference_mismatch": "an AMEP grant names a delegation_id that is not the recomputed id of any APS member",
+  "chain_order_mismatch": "the AMEP grants do not follow the APS chain one to one: a member is missing, or a parent link skips or reorders members",
+  "widens_authority": "an AMEP grant has an action, a validity window or a depth wider than the APS member it references"
+ },
+ "amep_note": "amep_expect is AMEP's own verdict on the carrier packet (suite v0.3.21 reference verifiers), reported beside the criterion and never part of it. A widened carrier can come out preserved there: to AMEP, the carrier is the authority.",
+ "vectors": [
+  {
+   "file": "pos_0001-coherent-carrier.json",
+   "expect": "PASS",
+   "reason": null,
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "pos_0002-coherent-carrier-root-revoked.json",
+   "expect": "PASS",
+   "reason": null,
+   "amep_expect": "violated I6"
+  },
+  {
+   "file": "pos_0003-carrier-narrows-window.json",
+   "expect": "PASS",
+   "reason": null,
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "neg_0004-carrier-adds-an-action.json",
+   "expect": "REJECT",
+   "reason": "widens_authority",
+   "amep_expect": "violated I1"
+  },
+  {
+   "file": "neg_0005-carrier-extends-exp.json",
+   "expect": "REJECT",
+   "reason": "widens_authority",
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "neg_0006-carrier-starts-earlier.json",
+   "expect": "REJECT",
+   "reason": "widens_authority",
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "neg_0007-carrier-adds-depth.json",
+   "expect": "REJECT",
+   "reason": "widens_authority",
+   "amep_expect": "violated I1"
+  },
+  {
+   "file": "neg_0008-reference-does-not-recompute.json",
+   "expect": "REJECT",
+   "reason": "reference_mismatch",
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "neg_0009-aps-member-altered-after-signing.json",
+   "expect": "REJECT",
+   "reason": "aps_signature_invalid",
+   "amep_expect": "violated I1"
+  },
+  {
+   "file": "neg_0010-parent-link-skips-a-member.json",
+   "expect": "REJECT",
+   "reason": "chain_order_mismatch",
+   "amep_expect": "preserved"
+  },
+  {
+   "file": "neg_0011-middle-member-omitted.json",
+   "expect": "REJECT",
+   "reason": "chain_order_mismatch",
+   "amep_expect": "preserved"
+  }
+ ]
+}
