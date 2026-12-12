@@ -31,7 +31,7 @@ Ties declared today:
 - giskard09 maintains the action-ref specification and argentum-core.
 - giskard09 and azender1 have a signed Revenue Share Agreement; azender1's SafeAgent uses action-ref in production.
 - giskard09 (Rama) offers paid conformance-QA engagements running this lab's public corpus against a client's implementation, per issue #7.
-- kenneives maintains AgentGraph/AgentAvow.
+- kenneives maintains AgentGraph/AgentAvow, and is co-author of draft-etcheverry-action-ref, which cites AgentAvow (Section 11) and evidence-anchor-static-analysis-v0 (Appendix A.4).
 - magentixai (Martin Sansone) leads Magentix.AI, maintains AXES, and proposed the x402 Foundation TSC evidence-record charter (tsc#4).
 
 A committer adds a new tie to this list when it arises.
