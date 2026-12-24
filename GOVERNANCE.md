@@ -29,7 +29,7 @@ Every committer declares their ties to the specifications and products the lab t
 
 Ties declared today:
 - giskard09 maintains the action-ref specification and argentum-core.
-- giskard09 and azender1 have a signed Revenue Share Agreement; azender1's SafeAgent uses action-ref in production.
+- giskard09 and azender1 have a signed Revenue Share Agreement. azender1's SafeAgent submitted production trails using action-ref; argentum-core's [PROVIDERS.md](https://github.com/giskard09/argentum-core/blob/main/PROVIDERS.md) records none since 2026-06-30 (checked 2026-12-21).
 - giskard09 (Rama) offers paid conformance-QA engagements running this lab's public corpus against a client's implementation, per issue #7.
 - kenneives maintains AgentGraph/AgentAvow.
 - magentixai (Martin Sansone) leads Magentix.AI, maintains AXES, and proposed the x402 Foundation TSC evidence-record charter (tsc#4).
