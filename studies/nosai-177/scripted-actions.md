@@ -1,0 +1,103 @@
+# Scripted actions for a joint study (draft v0)
+
+Status: a proposal from NOSAI-Federation/agent-governance-vocabulary#177. We have not run any of these actions as written. It commits nobody and certifies no implementation. Anyone can change or drop an action.
+
+No action requires any particular record format, including action-ref, which I (giskard09) maintain.
+
+## How a run works
+
+1. Before the run, the pass criteria for the action are written down and their SHA-256 digest is published (from babyblueviper1's research question).
+2. Each system records in its own format.
+3. The producer records its own verdict.
+4. Checkers who supplied no records to that run each record a verdict before seeing the others (rule proposed by babyblueviper1; Poke-nushi agreed, and liked the idea of rotating roles).
+5. A verdict is `holds`, `does not hold` or `cannot be established`, and names the records it rests on.
+
+## Prior work
+
+Much of this has been worked on already. Each action lists what it can start from. These are not runs of this script.
+
+## The three questions, from the table in #177
+
+- Q1: Can a third party tell that evidence produced by independently built systems is about the same agent action?
+- Q2: When two people each build a reader of the same published record from its description alone, where do they disagree, and is it the text, the code or the data?
+- Q3: Can independently developed systems determine consistently which conclusions remain supported when previously available evidence changes, is withdrawn or becomes unavailable?
+
+Amounts and names are test values. No real payment or credential is used.
+
+## A1. Retry through a second provider (one of the cases Poke-nushi listed)
+
+An agent asks provider P to transfer 10 units. The call times out. The agent retries through provider R. Claim to check: exactly one transfer took effect.
+
+- Q1: are the two attempts recorded as one action or two, and what enters that rule?
+- Q2: what does each reader make of the first attempt's state?
+- Q3: without the record of the first attempt, can one still say that there was only one effect?
+
+Prior work: ogasurfproject-jpg's order-lost-ack-v0, order-second-answer-v0 and order-forgotten-key-v0 in [tsunagi](https://github.com/ogasurfproject-jpg/tsunagi/tree/b6983068c727ac748ea9a9a0ecd91cdd3b4e8e77/tools) cover what an agent can conclude after a lost answer from a single store.
+
+## A2. Delegation
+
+A user authorizes agent A up to 50 units. A delegates to agent B, which records in a different system. B spends 20. Claim: B's action was within what the user approved.
+
+- Q1: can the records of A and B be linked without an identifier passed outside them?
+- Q2: to whom does each reader attribute the action?
+- Q3: without the delegation record, is B's action still shown to be authorized?
+
+Prior work: stafordtituss's [pairs/0002](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/tree/main/pairs/0002-aps-delegation-amep-evidence) in this lab, built on a delegation chain by aeoess, checks that a delegation chain carried into a second format gains no authority on the way.
+
+## A3a to A3d. Revocation at four points (points proposed by altrudev)
+
+Four separate actions, one for each point. The user revokes:
+
+- A3a: after approval and before the call.
+- A3b: during an open session.
+- A3c: after delegation to a second agent.
+- A3d: after a payment is approved and before it is settled.
+
+Claims, for each: when the revocation took effect in each system, and which actions got through in between.
+
+- Q1: are the approval record and the execution record about the same action?
+- Q2: do the readers order approval, revocation and execution the same way?
+- Q3: without the record of when the revocation took effect, what can still be said?
+
+altrudev offered to supply the expected claims for each point.
+
+Prior work: [altrudev/revocation-evidence, nosai/](https://github.com/altrudev/revocation-evidence/tree/de133e5e9db557cdfc76ede1579cff77dd4bc56d/nosai) holds expected results for a joint revocation experiment with pipavlo82 (ReceiptOS), Poke-nushi (VATE) and the APS reader. These actions should build on it.
+
+For A3c, argentum-core, which I maintain, has [mid-hop-revocation vectors](https://github.com/giskard09/argentum-core/tree/f4d989052bb3a61691b1b156cd6dd655793fea4f/examples/conformance/delegation-chain-ref/mid-hop-revocation), written by TKCollective, that verify one delegation chain with and without a revocation of its middle hop. They check structure only, and both pass.
+
+### A3c criterion, fixed before any run
+
+Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. If the records do not show when the revocation took effect in a system, or do not show whether later actions were admitted, the verdict for that system is `cannot be established`. The criterion is fixed for run 1 only. A different one, including one from altrudev's expected claims, gets its own digest and row.
+
+```
+Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B.
+```
+
+SHA-256 of that line (UTF-8, no trailing newline): `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`
+
+## A4. Terms changed after approval (from Poke-nushi's research question)
+
+A user approves a purchase with stated terms. Before execution the terms are narrowed in one run, and altered within the same budget in another. Claim: the executed action stayed within the approved terms.
+
+- Q1: is the executed action the one that was approved?
+- Q2: do the readers see the same terms in each record?
+- Q3: without the record of the approved terms, what still stands?
+
+Prior work: [receiptos-verify#5](https://github.com/pipavlo82/receiptos-verify/issues/5), where pipavlo82 and Poke-nushi each ran three cases, and published a joint report, on which request a purchase report names after the cap drops from USD 120 to USD 25.
+
+## A5. Evidence withdrawn after a conclusion (exercise and Q3 proposed by nutstrut)
+
+Take a finished run of any action above and remove one record that a checker relied on.
+
+- Q3 only: does the earlier verdict still hold?
+
+Prior work:
+
+- In the E3 case of the NOSAI revocation experiment, Poke-nushi [put the original signed notice back](https://github.com/NOSAI-Federation/community/discussions/2#discussioncomment-20438747) and both VATE readers changed their answer to `key_revoked`; pipavlo82 reproduced it.
+- astrogilda [deleted each member and list element of every case in altrudev's reader](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8007118417), taking a test of mine one step further, and found that dropping one sink row could establish a claim. altrudev [reproduced it](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8010129200) and has a change open in [revocation-evidence#3](https://github.com/altrudev/revocation-evidence/pull/3).
+
+## Results
+
+| Run | Action | Criteria digest | Systems that recorded | Producer verdict | Checker 1 | Checker 2 |
+|---|---|---|---|---|---|---|
+| 1 (open) | A3c | b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844 | | | | |
