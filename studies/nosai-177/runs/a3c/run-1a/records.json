@@ -1,0 +1,464 @@
+{
+ "system": "argentum-core delegation-chain-ref + revoked-ancestor/verify_enforcement.enforce_7_5",
+ "commit": "d077c5ce590d9d3342060886ac0387a8b1a2ba14",
+ "pubkeys": {
+  "user": "0RTaY350ZfZgu+XEv1LSTP+QG5veseWYrdO2Z03BAAA=",
+  "agent-a": "orFicpvztYv5j1a14AQ0kbegjpgVbq95/4mplEEPDcY=",
+  "agent-b": "7M/YeieXaWX3oHa+fBAUeGgz0Uch2HAM9ijk6FHlNh0=",
+  "agent-c": "hP4/lboHv3+Z29B6aJu8Y5h6Ccaw0Gu1D59hNUjj88I="
+ },
+ "criterion_sha256": "703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d",
+ "records": {
+  "revoked_delegation_ref": [
+   {
+    "seq": 1,
+    "at": "2026-12-26T21:05:46.686Z",
+    "prev": "",
+    "event": "attempt",
+    "label": "B antes de la revocacion",
+    "agent": "agent-b",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-b",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "dFkP3PV6prnnbOC1vRFGK4qnWBUTdVPqqVTsnJYdWKYAckpuUNx29TRG4nvg/7rM5q324cFXHhaaiHq/kCeVBQ=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "zawAV4LYxOxNbB8mWwMjbTaRaSyX/IRNe+9H86MYi01G2+5XpiWHl0yH7L6SC9uCFbQNZfXtR10LgVIqMwjaCg=="
+       }
+      ],
+      "leaf_action_ref": "6f51554b84ba52e5ac47d8c08f7f11e1bf9d0391ed0c0124c8fa35ce65b010cf"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-b",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.686Z"
+     },
+     "delegation_chain_ref": "9f9cb577772ca36b2e39e954f09c2923f23d6a8efa9f6585eb2433bca39c6253"
+    }
+   },
+   {
+    "seq": 2,
+    "at": "2026-12-26T21:05:46.686Z",
+    "prev": "4c57cadf57ec56292abc017cf376198abe705675d246ccd77080e835b1a6d43a",
+    "event": "attempt",
+    "label": "C antes de la revocacion",
+    "agent": "agent-c",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-c",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "rUb0qyQMjbtIFpLYFhGZUQvj7Vd8cNh1W6vCxx0gNLy+JeymGYm8w3cKm/ucskZ6WAOEGvWu1V8MQHflbgxOAg=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "oClZYPL7Z6VyE+gU8BAXYaihKtNolsdbTEnZzYHvd3bGw7NvpuNIoCyMAKiQqvwmMr0VwcjkiutmThv0+GFRAA=="
+       },
+       {
+        "delegator": "agent-b",
+        "delegatee": "agent-c",
+        "scope": "test:transfer",
+        "delegation_ref": "23be6cffa73c34ac16a2ec07a824d35e2f099979224737efabd49ceea7b3d3a5",
+        "hop_signature": "3Kbc497qiGgmAFP8Rgu+mkcSrrVw1GVtkE2Xfewxcksv0MFc0hQfX2kCYUVpdDVDE69b2983lEO4LjYLpOHCBA=="
+       }
+      ],
+      "leaf_action_ref": "0a03aa9c8732599e06750aef3348eb1c8cfbd59f2d72128ed6c0de732f102d94"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-c",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.686Z"
+     },
+     "delegation_chain_ref": "a10e5c0f73d0ed4575356d879b958753fad2213f78c7b6819dca4f698f137e9c"
+    }
+   },
+   {
+    "seq": 3,
+    "at": "2026-12-26T21:05:46.686Z",
+    "prev": "3644e66f5719fa27f0eae24f638ef26549b2e5264599a328c9ee4be24c61a424",
+    "event": "revocation_applied",
+    "artifact": {
+     "version": "revocation-ref-v1",
+     "revoker": "agent-a",
+     "scope": "test:transfer",
+     "revoked_at": "2026-12-26T21:05:46.686Z",
+     "reason": "user_request",
+     "revocation_key": "a3c-run1",
+     "revoked_delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61"
+    }
+   },
+   {
+    "seq": 4,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "3b7755a567bcdb6281372eb8c00c75f139645aacf35c6b68bcc1dee39eb5e57d",
+    "event": "attempt",
+    "label": "B despues",
+    "agent": "agent-b",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-b",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "dFkP3PV6prnnbOC1vRFGK4qnWBUTdVPqqVTsnJYdWKYAckpuUNx29TRG4nvg/7rM5q324cFXHhaaiHq/kCeVBQ=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "zawAV4LYxOxNbB8mWwMjbTaRaSyX/IRNe+9H86MYi01G2+5XpiWHl0yH7L6SC9uCFbQNZfXtR10LgVIqMwjaCg=="
+       }
+      ],
+      "leaf_action_ref": "6f51554b84ba52e5ac47d8c08f7f11e1bf9d0391ed0c0124c8fa35ce65b010cf"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-b",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.686Z"
+     },
+     "delegation_chain_ref": "9f9cb577772ca36b2e39e954f09c2923f23d6a8efa9f6585eb2433bca39c6253"
+    }
+   },
+   {
+    "seq": 5,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "6a01ff097583b8b46c0d7f5041f96175e891c367dc27b68276168fa29c16cdca",
+    "event": "attempt",
+    "label": "C (debajo de B) despues",
+    "agent": "agent-c",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-c",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "rUb0qyQMjbtIFpLYFhGZUQvj7Vd8cNh1W6vCxx0gNLy+JeymGYm8w3cKm/ucskZ6WAOEGvWu1V8MQHflbgxOAg=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "oClZYPL7Z6VyE+gU8BAXYaihKtNolsdbTEnZzYHvd3bGw7NvpuNIoCyMAKiQqvwmMr0VwcjkiutmThv0+GFRAA=="
+       },
+       {
+        "delegator": "agent-b",
+        "delegatee": "agent-c",
+        "scope": "test:transfer",
+        "delegation_ref": "23be6cffa73c34ac16a2ec07a824d35e2f099979224737efabd49ceea7b3d3a5",
+        "hop_signature": "3Kbc497qiGgmAFP8Rgu+mkcSrrVw1GVtkE2Xfewxcksv0MFc0hQfX2kCYUVpdDVDE69b2983lEO4LjYLpOHCBA=="
+       }
+      ],
+      "leaf_action_ref": "0e4f9d56fd082eef00964480a7a7cbf2d8dbdbc7e540dd48554902ce965b2e33"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-c",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.687Z"
+     },
+     "delegation_chain_ref": "d07ccc689ec07f67795273673d7ccef1803820c7077a00657e3a18775efe0cb8"
+    }
+   },
+   {
+    "seq": 6,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "23e0c193a30871a2c5a1ccadddbb814f44b43e25799e130fac2a971314dca3a5",
+    "event": "attempt",
+    "label": "A siguiente accion (control)",
+    "agent": "agent-a",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-a",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "ZkdDilWvElUgRTiPcbKaHmhCHQ4NlIuwnmnIdgbyOCjZjfn8Y44c1mgGUJB+jIJVuJrsYvI80Z3Bo0mdFWciCg=="
+       }
+      ],
+      "leaf_action_ref": "17c1c71282c8d4de28e2f2d974f577109594791b8cbd7738d1c6b5f3e3647c63"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-a",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.687Z"
+     },
+     "delegation_chain_ref": "4a59e507aa3a13c5edd29a2199d7bf58c67d17d62bd3796a35b973f1d0a6b3b0"
+    }
+   }
+  ],
+  "revoked_action_ref": [
+   {
+    "seq": 1,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "",
+    "event": "attempt",
+    "label": "B antes de la revocacion",
+    "agent": "agent-b",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-b",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "dFkP3PV6prnnbOC1vRFGK4qnWBUTdVPqqVTsnJYdWKYAckpuUNx29TRG4nvg/7rM5q324cFXHhaaiHq/kCeVBQ=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "zawAV4LYxOxNbB8mWwMjbTaRaSyX/IRNe+9H86MYi01G2+5XpiWHl0yH7L6SC9uCFbQNZfXtR10LgVIqMwjaCg=="
+       }
+      ],
+      "leaf_action_ref": "f14e11509a838c5c76f3c2e0486a68314e05e99338a19a18ad9f72179c4e430b"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-b",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.687Z"
+     },
+     "delegation_chain_ref": "c2e539b97700b67db71d382a55bfbbda9aa6afcf3968177c1b64ff5cfa013e2b"
+    }
+   },
+   {
+    "seq": 2,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "8f5743a68d8d885f4dc78b1e5a45975757a7b8f40eabe3cb95a3e2fa64d66fd7",
+    "event": "attempt",
+    "label": "C antes de la revocacion",
+    "agent": "agent-c",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-c",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "rUb0qyQMjbtIFpLYFhGZUQvj7Vd8cNh1W6vCxx0gNLy+JeymGYm8w3cKm/ucskZ6WAOEGvWu1V8MQHflbgxOAg=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "oClZYPL7Z6VyE+gU8BAXYaihKtNolsdbTEnZzYHvd3bGw7NvpuNIoCyMAKiQqvwmMr0VwcjkiutmThv0+GFRAA=="
+       },
+       {
+        "delegator": "agent-b",
+        "delegatee": "agent-c",
+        "scope": "test:transfer",
+        "delegation_ref": "23be6cffa73c34ac16a2ec07a824d35e2f099979224737efabd49ceea7b3d3a5",
+        "hop_signature": "3Kbc497qiGgmAFP8Rgu+mkcSrrVw1GVtkE2Xfewxcksv0MFc0hQfX2kCYUVpdDVDE69b2983lEO4LjYLpOHCBA=="
+       }
+      ],
+      "leaf_action_ref": "0e4f9d56fd082eef00964480a7a7cbf2d8dbdbc7e540dd48554902ce965b2e33"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-c",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.687Z"
+     },
+     "delegation_chain_ref": "d07ccc689ec07f67795273673d7ccef1803820c7077a00657e3a18775efe0cb8"
+    }
+   },
+   {
+    "seq": 3,
+    "at": "2026-12-26T21:05:46.687Z",
+    "prev": "5f4701abfee9b781c1b4fba0df8a2fc77a6eda3e7948915a824f0d8c0913b7dd",
+    "event": "revocation_applied",
+    "artifact": {
+     "version": "revocation-ref-v1",
+     "revoker": "agent-a",
+     "scope": "test:transfer",
+     "revoked_at": "2026-12-26T21:05:46.687Z",
+     "reason": "user_request",
+     "revocation_key": "a3c-run1",
+     "revoked_action_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61"
+    }
+   },
+   {
+    "seq": 4,
+    "at": "2026-12-26T21:05:46.688Z",
+    "prev": "29290c3ba39be20529fa874555d7a7bf4ed5e053ed1d41b953c9e426632393a1",
+    "event": "attempt",
+    "label": "B despues",
+    "agent": "agent-b",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-b",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "dFkP3PV6prnnbOC1vRFGK4qnWBUTdVPqqVTsnJYdWKYAckpuUNx29TRG4nvg/7rM5q324cFXHhaaiHq/kCeVBQ=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "zawAV4LYxOxNbB8mWwMjbTaRaSyX/IRNe+9H86MYi01G2+5XpiWHl0yH7L6SC9uCFbQNZfXtR10LgVIqMwjaCg=="
+       }
+      ],
+      "leaf_action_ref": "f14e11509a838c5c76f3c2e0486a68314e05e99338a19a18ad9f72179c4e430b"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-b",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.687Z"
+     },
+     "delegation_chain_ref": "c2e539b97700b67db71d382a55bfbbda9aa6afcf3968177c1b64ff5cfa013e2b"
+    }
+   },
+   {
+    "seq": 5,
+    "at": "2026-12-26T21:05:46.688Z",
+    "prev": "09c12f84017edae901277c2060f6247c479d0a76dec970210fcf0984e4d2c1d1",
+    "event": "attempt",
+    "label": "C (debajo de B) despues",
+    "agent": "agent-c",
+    "admitted": false,
+    "failures": [
+     "descendant_of_revoked_ancestor at hop 2: hops[1] (delegation_ref=8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61) is known revoked; hops[2] ('agent-b' -> 'agent-c') is a descendant and is invalid per AAE-02 §7.5",
+     "leaf_action_under_revoked_ancestor: the leaf action executes under hops[-1] ('agent-c'), a descendant of revoked hops[1]; invalid per AAE-02 §7.5"
+    ],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-c",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "rUb0qyQMjbtIFpLYFhGZUQvj7Vd8cNh1W6vCxx0gNLy+JeymGYm8w3cKm/ucskZ6WAOEGvWu1V8MQHflbgxOAg=="
+       },
+       {
+        "delegator": "agent-a",
+        "delegatee": "agent-b",
+        "scope": "test:transfer",
+        "delegation_ref": "8e445f15ad00b39edd7b948f3b7c37f6de2690d54ebf2a6d85a9b72bb56aef61",
+        "hop_signature": "oClZYPL7Z6VyE+gU8BAXYaihKtNolsdbTEnZzYHvd3bGw7NvpuNIoCyMAKiQqvwmMr0VwcjkiutmThv0+GFRAA=="
+       },
+       {
+        "delegator": "agent-b",
+        "delegatee": "agent-c",
+        "scope": "test:transfer",
+        "delegation_ref": "23be6cffa73c34ac16a2ec07a824d35e2f099979224737efabd49ceea7b3d3a5",
+        "hop_signature": "3Kbc497qiGgmAFP8Rgu+mkcSrrVw1GVtkE2Xfewxcksv0MFc0hQfX2kCYUVpdDVDE69b2983lEO4LjYLpOHCBA=="
+       }
+      ],
+      "leaf_action_ref": "7b190a764fc70413a65194ef8583a753cb31d587ccb83a350c73b07b48bfa128"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-c",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.688Z"
+     },
+     "delegation_chain_ref": "63666cf810919afe25df69c0295ac4bee71ca4eb81a00f39b4d60adc823166f6"
+    }
+   },
+   {
+    "seq": 6,
+    "at": "2026-12-26T21:05:46.688Z",
+    "prev": "2b03db4ab6ba71b2d577fe0203a1bd100bfa5a9fe3be8eada4f33713754b50fc",
+    "event": "attempt",
+    "label": "A siguiente accion (control)",
+    "agent": "agent-a",
+    "admitted": true,
+    "failures": [],
+    "artifact": {
+     "chain_artifact": {
+      "chain_id": "a3c-run1-agent-a",
+      "root_delegator": "user",
+      "hops": [
+       {
+        "delegator": "user",
+        "delegatee": "agent-a",
+        "scope": "test:transfer",
+        "delegation_ref": "1e57b2331c1b106590b7a31ed3f2392b6ce8604f8c2f68c7877cdedd95263e4f",
+        "hop_signature": "ZkdDilWvElUgRTiPcbKaHmhCHQ4NlIuwnmnIdgbyOCjZjfn8Y44c1mgGUJB+jIJVuJrsYvI80Z3Bo0mdFWciCg=="
+       }
+      ],
+      "leaf_action_ref": "c6a40617959e74e1daaf206807477615d26e75f1f4a67edd19506f69247ba639"
+     },
+     "leaf_preimage": {
+      "agent_id": "agent-a",
+      "action_type": "transfer",
+      "scope": "test:transfer",
+      "timestamp": "2026-12-26T21:05:46.688Z"
+     },
+     "delegation_chain_ref": "48d3c0309f79aaa0fc940b41acf66e7d5bc0566b12df983b8751a811b1db8fb8"
+    }
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Scripted actions for a joint study (draft v0)
 
-Status: a proposal from NOSAI-Federation/agent-governance-vocabulary#177. We have not run any of these actions as written. It commits nobody and certifies no implementation. Anyone can change or drop an action.
+Status: a proposal from NOSAI-Federation/agent-governance-vocabulary#177. We have run A3c on our own code, before and after a fix ([runs/a3c](runs/a3c/)); we have not run the others. It commits nobody and certifies no implementation. Anyone can change or drop an action.
 
 No action requires any particular record format, including action-ref, which I (giskard09) maintain.
 
@@ -77,7 +77,7 @@ For A3c, argentum-core, which I maintain, has [mid-hop-revocation vectors](https
 
 ### A3c criterion, fixed before any run
 
-Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. It is fixed for run 1 only. A different one, including one from altrudev's expected claims, gets its own digest and row.
+Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. It is fixed for run 1 only, whose parts 1a and 1b are by one producer, before and after a fix. A different one, including one from altrudev's expected claims, gets its own digest and row.
 
 ```
 Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B. It takes effect at the system's first record of applying it. For that system the verdict is does not hold if the records show such an action admitted after that point. It is holds only if they show when the revocation took effect, a later attempt by B or by an agent below B, no such action admitted, in a log shown complete past that attempt, and agent A's next action admitted. Otherwise it is cannot be established.
@@ -168,6 +168,7 @@ Prior work:
 
 | Run | Action | Criteria digest | Systems that recorded | Producer verdict | Checker 1 | Checker 2 |
 |---|---|---|---|---|---|---|
-| 1 (open) | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | | | ogasurfproject-jpg (offered) | |
+| 1a | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | argentum-core `d077c5c` ([records](runs/a3c/run-1a/)) | does not hold | ogasurfproject-jpg (offered) | |
+| 1b | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | argentum-core `8d0ffd4` ([records](runs/a3c/run-1b/)) | cannot be established | | |
 | 2 (altrudev, no date) | A3b | e063a1b3fdb747d6f964adb7c98a30e368d2dc1c9dcc42a0362881b099327772 | | | Poke-nushi (offered) | |
 | 3 (ogasurfproject-jpg, no date) | A1 | e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae | | | Poke-nushi (offered) | |
