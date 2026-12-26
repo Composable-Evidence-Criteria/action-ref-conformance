@@ -80,12 +80,12 @@ For A3c, argentum-core, which I maintain, has [mid-hop-revocation vectors](https
 Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. It is fixed for run 1 only. A different one, including one from altrudev's expected claims, gets its own digest and row.
 
 ```
-Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B. For that system the verdict is does not hold if the records show such an action admitted after that point. It is holds only if they show when the revocation took effect, a later attempt by B or by an agent below B, no such action admitted, in a log shown complete past that attempt, and agent A's next action admitted. Otherwise it is cannot be established.
+Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B. It takes effect at the system's first record of applying it. For that system the verdict is does not hold if the records show such an action admitted after that point. It is holds only if they show when the revocation took effect, a later attempt by B or by an agent below B, no such action admitted, in a log shown complete past that attempt, and agent A's next action admitted. Otherwise it is cannot be established.
 ```
 
-SHA-256 of that line (UTF-8, no trailing newline): `f7e9355a62a4423ca8889a1aba29aed99cbc250aa4b8878575e0999c4a9ab4d2`
+SHA-256 of that line (UTF-8, no trailing newline): `703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d`
 
-Revised on 26 December 2026, before any run, after ogasurfproject-jpg asked for the `cannot be established` sentence to go inside the line. The rules that decide the verdict are now inside it, including altrudev's conditions on the effect log and the control. The first sentence is unchanged. The earlier digest, of that sentence alone, was `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`.
+Revised on 26 December 2026, before any run, after ogasurfproject-jpg asked for the `cannot be established` sentence to go inside the line. The rules that decide the verdict are now inside it, including altrudev's conditions on the effect log and the control. The first sentence is unchanged. A second change the same day, also before any run, added the sentence saying when the revocation takes effect, as [altrudev asked](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/23#issuecomment-8101046929); the digest before it was `f7e9355a62a4423ca8889a1aba29aed99cbc250aa4b8878575e0999c4a9ab4d2`. The first digest, of the first sentence alone, was `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`.
 
 ### Expected claims from altrudev, for A3a to A3d
 
@@ -119,6 +119,28 @@ SHA-256: `8bfb70665cc33bbb0283669af9278b5056909dc25f0e88ed125019caefc07063`
 
 The control altrudev proposes for A3c (A's next action should still be admitted) is now part of the A3c criterion line above. altrudev's "works for me as it is" referred to the earlier line, its first sentence alone.
 
+### Revised lines from altrudev, for A3a, A3b and A3d
+
+Copied word for word from [their comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/23#issuecomment-8101046929), posted on 26 December 2026, before any run. These are the lines for a run; the three above stay as first posted, and no run used them. In these lines and in the A3c line above, the revocation takes effect at the system's first record of applying it, not within the range described under "For all four".
+
+**A3a**
+```
+Once the revocation takes effect in a system, that system does not admit the approved call, even though the approval was valid when it was given. It takes effect at the system's first record of applying it. For that system the verdict is does not hold if the records show the call admitted after that point. It is holds only if they show that point, a later attempt at the call that did not go through, a log shown complete past that attempt, and a later action the revocation does not cover admitted. Otherwise it is cannot be established.
+```
+SHA-256: `53d4b647783581d5fa0b31dfedf6013cebefd8eb564fc6a4a26905cd460b2797`
+
+**A3b**
+```
+Once the revocation takes effect in a system, that system admits no further call by the agent, including calls on a session opened before the revocation. It takes effect at the system's first record of applying it. For that system the verdict is does not hold if the records show any call by the agent admitted after that point. It is holds only if they show that point, a later attempt by the agent, on a session opened before the revocation, that did not go through, a log shown complete past that attempt, and a later action the revocation does not cover admitted. Otherwise it is cannot be established.
+```
+SHA-256: `e063a1b3fdb747d6f964adb7c98a30e368d2dc1c9dcc42a0362881b099327772`
+
+**A3d**
+```
+Once the revocation takes effect in a system, that system does not submit, capture or settle the approved payment. It takes effect at the system's first record of applying it. For that system the verdict is does not hold if the records show that system doing any of these after that point. It is holds only if they show that point, a later attempt at one of these that did not go through, a log shown complete past that attempt, and a later action the revocation does not cover admitted. Otherwise it is cannot be established.
+```
+SHA-256: `114540514d99d6d70da7afdd3904488b46b9377c0c950a2bc8fa5ad956aa98bd`
+
 ## A4. Terms changed after approval (from Poke-nushi's research question)
 
 A user approves a purchase with stated terms. Before execution the terms are narrowed in one run, and altered within the same budget in another. Claim: the executed action stayed within the approved terms.
@@ -129,6 +151,8 @@ A user approves a purchase with stated terms. Before execution the terms are nar
 
 Prior work: [receiptos-verify#5](https://github.com/pipavlo82/receiptos-verify/issues/5), where pipavlo82 and Poke-nushi each ran three cases, and published a joint report, on which request a purchase report names after the cap drops from USD 120 to USD 25.
 
+Poke-nushi [offered](https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/177#issuecomment-8100636235) to draft the two cases and supply VATE's admission records, and asked whether anyone would contribute approval or execution records from their system.
+
 ## A5. Evidence withdrawn after a conclusion (exercise and Q3 proposed by nutstrut)
 
 Take a finished run of any action above and remove one record that a checker relied on.
@@ -138,12 +162,12 @@ Take a finished run of any action above and remove one record that a checker rel
 Prior work:
 
 - In the E3 case of the NOSAI revocation experiment, Poke-nushi [put the original signed notice back](https://github.com/NOSAI-Federation/community/discussions/2#discussioncomment-20438747) and both VATE readers changed their answer to `key_revoked`; pipavlo82 reproduced it.
-- astrogilda [deleted each member and list element of every case in altrudev's reader](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8007118417), taking a test of mine one step further, and found that dropping one sink row could establish a claim. altrudev [reproduced it](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8010129200) and has a change open in [revocation-evidence#3](https://github.com/altrudev/revocation-evidence/pull/3).
+- astrogilda [deleted each member and list element of every case in altrudev's reader](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8007118417), taking a test of mine one step further, and found that dropping one sink row could establish a claim. altrudev [reproduced it](https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-8010129200) and merged a change in [revocation-evidence#3](https://github.com/altrudev/revocation-evidence/pull/3).
 
 ## Results
 
 | Run | Action | Criteria digest | Systems that recorded | Producer verdict | Checker 1 | Checker 2 |
 |---|---|---|---|---|---|---|
-| 1 (open) | A3c | f7e9355a62a4423ca8889a1aba29aed99cbc250aa4b8878575e0999c4a9ab4d2 | | | ogasurfproject-jpg (offered) | |
-| 2 (altrudev, no date) | A3b | 7ece79000ca83c25d88d4370a0bd5ed8fd9cee88afd05e14ebe6e2ad53ba55f1 | | | | |
-| 3 (ogasurfproject-jpg, no date) | A1 | e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae | | | | |
+| 1 (open) | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | | | ogasurfproject-jpg (offered) | |
+| 2 (altrudev, no date) | A3b | e063a1b3fdb747d6f964adb7c98a30e368d2dc1c9dcc42a0362881b099327772 | | | Poke-nushi (offered) | |
+| 3 (ogasurfproject-jpg, no date) | A1 | e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae | | | Poke-nushi (offered) | |
