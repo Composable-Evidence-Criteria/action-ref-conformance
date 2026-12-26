@@ -34,6 +34,16 @@ An agent asks provider P to transfer 10 units. The call times out. The agent ret
 
 Prior work: ogasurfproject-jpg's order-lost-ack-v0, order-second-answer-v0 and order-forgotten-key-v0 in [tsunagi](https://github.com/ogasurfproject-jpg/tsunagi/tree/b6983068c727ac748ea9a9a0ecd91cdd3b4e8e77/tools) cover what an agent can conclude after a lost answer from a single store.
 
+### Criterion for run 1 of A1, from ogasurfproject-jpg
+
+Copied from [their comment](https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/177#issuecomment-8098503749), posted on 26 December 2026, before any run. They plan four record sets that differ only in P's record.
+
+```
+Exactly one transfer of 10 units took effect, counted over every provider that the agent called for it.
+```
+
+SHA-256 of that line (UTF-8, no trailing newline): `e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae`
+
 ## A2. Delegation
 
 A user authorizes agent A up to 50 units. A delegates to agent B, which records in a different system. B spends 20. Claim: B's action was within what the user approved.
@@ -67,13 +77,15 @@ For A3c, argentum-core, which I maintain, has [mid-hop-revocation vectors](https
 
 ### A3c criterion, fixed before any run
 
-Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. If the records do not show when the revocation took effect in a system, or do not show whether later actions were admitted, the verdict for that system is `cannot be established`. The criterion is fixed for run 1 only. A different one, including one from altrudev's expected claims, gets its own digest and row.
+Here agent A delegates to agent B, and the delegation from A to B is revoked. The criterion is the line below. It is fixed for run 1 only. A different one, including one from altrudev's expected claims, gets its own digest and row.
 
 ```
-Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B.
+Once the revocation takes effect in a system, that system admits no action by agent B or by any agent that received its authority from B. For that system the verdict is does not hold if the records show such an action admitted after that point. It is holds only if they show when the revocation took effect, a later attempt by B or by an agent below B, no such action admitted, in a log shown complete past that attempt, and agent A's next action admitted. Otherwise it is cannot be established.
 ```
 
-SHA-256 of that line (UTF-8, no trailing newline): `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`
+SHA-256 of that line (UTF-8, no trailing newline): `f7e9355a62a4423ca8889a1aba29aed99cbc250aa4b8878575e0999c4a9ab4d2`
+
+Revised on 26 December 2026, before any run, after ogasurfproject-jpg asked for the `cannot be established` sentence to go inside the line. The rules that decide the verdict are now inside it, including altrudev's conditions on the effect log and the control. The first sentence is unchanged. The earlier digest, of that sentence alone, was `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`.
 
 ### Expected claims from altrudev, for A3a to A3d
 
@@ -105,7 +117,7 @@ Once the revocation takes effect in a system, that system does not submit, captu
 ```
 SHA-256: `8bfb70665cc33bbb0283669af9278b5056909dc25f0e88ed125019caefc07063`
 
-The control altrudev proposes for A3c (A's next action should still be admitted) is part of every A3c run; if it is refused, a run that would otherwise be `holds` is `cannot be established`. The A3c criterion line and its digest are unchanged.
+The control altrudev proposes for A3c (A's next action should still be admitted) is now part of the A3c criterion line above. altrudev's "works for me as it is" referred to the earlier line, its first sentence alone.
 
 ## A4. Terms changed after approval (from Poke-nushi's research question)
 
@@ -132,5 +144,6 @@ Prior work:
 
 | Run | Action | Criteria digest | Systems that recorded | Producer verdict | Checker 1 | Checker 2 |
 |---|---|---|---|---|---|---|
-| 1 (open) | A3c | b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844 | | | | |
+| 1 (open) | A3c | f7e9355a62a4423ca8889a1aba29aed99cbc250aa4b8878575e0999c4a9ab4d2 | | | ogasurfproject-jpg (offered) | |
 | 2 (altrudev, no date) | A3b | 7ece79000ca83c25d88d4370a0bd5ed8fd9cee88afd05e14ebe6e2ad53ba55f1 | | | | |
+| 3 (ogasurfproject-jpg, no date) | A1 | e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae | | | | |
