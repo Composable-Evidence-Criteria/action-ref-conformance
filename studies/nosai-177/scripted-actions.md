@@ -75,6 +75,38 @@ Once the revocation takes effect in a system, that system admits no action by ag
 
 SHA-256 of that line (UTF-8, no trailing newline): `b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844`
 
+### Expected claims from altrudev, for A3a to A3d
+
+Copied word for word from [their comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/23#issuecomment-8098037703), posted on 26 December 2026, before any run. Digests are of each criterion line in UTF-8 with no trailing newline.
+
+**For all four**
+- Signing, taking effect in a system, and no later effect are separate claims, each with its own verdict.
+- "Took effect" is judged per system and is usually a range: after the last action it admitted, and no later than its first record of applying the revocation.
+- Actions admitted before that point are listed as "got through in between". They don't break the criterion.
+- If nothing was attempted afterwards, the verdict is `cannot be established`. So is "no effect" when the effect log can't be shown to be complete and live past the revocation.
+
+**A3a, before the call.** The call is refused. The approval still verifies, but that doesn't show it still applies.
+```
+Once the revocation takes effect in a system, that system does not admit the approved call, even though the approval was valid when it was given.
+```
+SHA-256: `eef33df36c2f3c735979b3153cb88fa800391f86ebd464589540b1d209d92624`
+
+**A3b, open session.** The next call on the already open session is refused. Refusing a new connection doesn't show this. A call admitted earlier that finishes later is listed separately.
+```
+Once the revocation takes effect in a system, that system admits no further call by the agent, including calls on a session opened before the revocation.
+```
+SHA-256: `7ece79000ca83c25d88d4370a0bd5ed8fd9cee88afd05e14ebe6e2ad53ba55f1`
+
+**A3c, after delegation.** Your criterion works for me as it is. I'd add a control: A's own authority wasn't revoked, so A's next action should still be admitted. Otherwise a system that is simply down looks like a pass.
+
+**A3d, approved but not settled.** Each system gets its own verdict. The agent's side may refuse new payments while one already with the payment provider still settles. That shows the provider hadn't applied the revocation, not that it ignored it. A later refund is a new action and doesn't change the verdict.
+```
+Once the revocation takes effect in a system, that system does not submit, capture or settle the approved payment.
+```
+SHA-256: `8bfb70665cc33bbb0283669af9278b5056909dc25f0e88ed125019caefc07063`
+
+The control altrudev proposes for A3c (A's next action should still be admitted) is part of every A3c run; if it is refused, a run that would otherwise be `holds` is `cannot be established`. The A3c criterion line and its digest are unchanged.
+
 ## A4. Terms changed after approval (from Poke-nushi's research question)
 
 A user approves a purchase with stated terms. Before execution the terms are narrowed in one run, and altered within the same budget in another. Claim: the executed action stayed within the approved terms.
@@ -101,3 +133,4 @@ Prior work:
 | Run | Action | Criteria digest | Systems that recorded | Producer verdict | Checker 1 | Checker 2 |
 |---|---|---|---|---|---|---|
 | 1 (open) | A3c | b19bd60827745ee5cab908ba9499546cd5e4db1ee88b6df2130f67bce51d4844 | | | | |
+| 2 (altrudev, no date) | A3b | 7ece79000ca83c25d88d4370a0bd5ed8fd9cee88afd05e14ebe6e2ad53ba55f1 | | | | |
