@@ -30,7 +30,7 @@ Agreed in [#15](https://github.com/Composable-Evidence-Criteria/action-ref-confo
 
 1. **Compiling the table.** @kenneives compiles the table between January 30 and February 4, except the action-ref rows: as a co-author of the action-ref draft, they step back from those. giskard09 does not compile the action-ref rows and does not run action-ref. If no other committer takes them, the table says so, and they are marked as not checked by a committer; giskard09 does not check them.
 2. **Checking a submission.** The compiler checks each submission by running its declared command from a clean clone; for the action-ref submission, that is a committer other than giskard09. If it does not run, the author is told in the submission issue and can fix it until January 15; after that it is listed as "did not run", not removed.
-3. **Checking a run.** A run report also says where its output file is published. The compiler recomputes the SHA-256 of that file; if it does not match, the row is marked "unverified".
+3. **Checking a run.** A run report also gives a direct link to the exact version of its published output file (on a git host, a URL pinned to a commit), next to its SHA-256. The compiler recomputes the SHA-256 of that file; if it does not match, the row is marked "unverified". (The direct link was proposed after #15, in a separate pull request.)
 4. **Table format.** `TABLE.md` and `TABLE.json` in this folder, one row per run: spec, revision, vectors commit, runner, implementation used, relation label, AAC labels, input shape, result, output SHA-256, taken as given, status. Status is one of: verified, unverified, did not run, disputed.
 5. **Late items.** Submissions after January 15 and runs after January 29 are listed in a separate section, "after the deadline". In-time rows keep the order of arrival.
 6. **Runner names.** A runner may appear under a handle of their choice. The relation and AAC labels are self-declared, and the runner states any tie to the vectors' author.
@@ -41,7 +41,7 @@ Agreed in [#15](https://github.com/Composable-Evidence-Criteria/action-ref-confo
 
 **Submit vectors:** open an issue titled `Round 2027-01 submission: <spec>` with the spec and revision, the repository and pinned commit of the vectors, who produced them, the command that runs them, and where the expected results are.
 
-**Report a run:** comment on the submission issue with the runner, the commit run, the input shape, the implementation used, both sets of labels, the result, the SHA-256 of any output file and where it is published, and any fact taken as given.
+**Report a run:** comment on the submission issue with the runner, the commit run, the input shape, the implementation used, both sets of labels, the result, a direct link to the exact version of any output file with its SHA-256, and any fact taken as given.
 
 ## Conflict of interest
 
