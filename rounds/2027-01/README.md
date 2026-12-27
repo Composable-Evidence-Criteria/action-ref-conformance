@@ -24,11 +24,24 @@ A dated round in which any spec author who wants to take part brings test vector
 4. Divergences are recorded as found and marked disputed, not removed (GOVERNANCE.md, rule 3).
 5. One round per quarter if the first one is useful.
 
+## Running the round
+
+Agreed in [#15](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/issues/15) by lazy consensus (GOVERNANCE.md, rule 4).
+
+1. **Compiling the table.** @kenneives compiles the table between January 30 and February 4, except the action-ref rows: as a co-author of the action-ref draft, they step back from those. giskard09 does not compile the action-ref rows and does not run action-ref. If no other committer takes them, the table says so, and they are marked as not checked by a committer; giskard09 does not check them.
+2. **Checking a submission.** The compiler checks each submission by running its declared command from a clean clone; for the action-ref submission, that is a committer other than giskard09. If it does not run, the author is told in the submission issue and can fix it until January 15; after that it is listed as "did not run", not removed.
+3. **Checking a run.** A run report also says where its output file is published. The compiler recomputes the SHA-256 of that file; if it does not match, the row is marked "unverified".
+4. **Table format.** `TABLE.md` and `TABLE.json` in this folder, one row per run: spec, revision, vectors commit, runner, implementation used, relation label, AAC labels, input shape, result, output SHA-256, taken as given, status. Status is one of: verified, unverified, did not run, disputed.
+5. **Late items.** Submissions after January 15 and runs after January 29 are listed in a separate section, "after the deadline". In-time rows keep the order of arrival.
+6. **Runner names.** A runner may appear under a handle of their choice. The relation and AAC labels are self-declared, and the runner states any tie to the vectors' author.
+7. **Ties.** Whoever compiles the table states any tie to a submission (their own, a client's, a business partner's) and does not compile that row. GOVERNANCE.md lists such ties.
+8. **Facts taken as given.** A run report also lists any fact the run took from the submitted vectors without recomputing or validating it, for example a block's Merkle root read from the vectors file rather than from a chain the runner validated, or a comparison result supplied as an input rather than recomputed. The table copies it in the `taken as given` column. Like the labels in point 6, it is self-declared: the runner writes `none` when nothing was taken as given, and a blank means not stated. It is a claim by the runner, not a check by the compiler, and it does not change the labels in rule 3.
+
 ## How to take part
 
 **Submit vectors:** open an issue titled `Round 2027-01 submission: <spec>` with the spec and revision, the repository and pinned commit of the vectors, who produced them, the command that runs them, and where the expected results are.
 
-**Report a run:** comment on the submission issue with the runner, the commit run, the input shape, the implementation used, both sets of labels, the result, and the SHA-256 of any output file.
+**Report a run:** comment on the submission issue with the runner, the commit run, the input shape, the implementation used, both sets of labels, the result, the SHA-256 of any output file and where it is published, and any fact taken as given.
 
 ## Conflict of interest
 
