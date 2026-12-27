@@ -44,6 +44,14 @@ Exactly one transfer of 10 units took effect, counted over every provider that t
 
 SHA-256 of that line (UTF-8, no trailing newline): `e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae`
 
+Revised by ogasurfproject-jpg, with the verdict rules inside the line. Copied from [their comment](https://github.com/Composable-Evidence-Criteria/action-ref-conformance/pull/23#issuecomment-8108235740), posted on 27 December 2026 (UTC), before any verdict. They now give six record sets, which are in that comment. The line above stays as first posted.
+
+```
+Exactly one transfer of 10 units took effect, counted over every provider that the agent called for it. A provider's record counts when it covers the time from the agent's first call to that provider until after the agent's last call to any provider and after the last moment a call to that provider could still be accepted. Does not hold: the records show more than one transfer, or every provider's record counts, none shows a transfer in progress, and together they show none. Holds: every provider's record counts, none shows a transfer in progress, and together they show exactly one. Cannot be established: every other case.
+```
+
+SHA-256 of that line (UTF-8, no trailing newline): `cab204e9435893ca672c7f85ae2a13894ddbe84f15125506db7e0515de809e3f`
+
 ## A2. Delegation
 
 A user authorizes agent A up to 50 units. A delegates to agent B, which records in a different system. B spends 20. Claim: B's action was within what the user approved.
@@ -171,4 +179,4 @@ Prior work:
 | 1a | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | argentum-core `d077c5c` ([records](runs/a3c/run-1a/)) | does not hold | ogasurfproject-jpg (offered) | |
 | 1b | A3c | 703f4164b41bb146556804b3183748563ee9edc6a33cd5a8543f955d89526f9d | argentum-core `8d0ffd4` ([records](runs/a3c/run-1b/)) | cannot be established | | |
 | 2 (altrudev, no date) | A3b | e063a1b3fdb747d6f964adb7c98a30e368d2dc1c9dcc42a0362881b099327772 | | | Poke-nushi (offered) | |
-| 3 (ogasurfproject-jpg, no date) | A1 | e1a231b7089fc4d78134f1316dcd0c0b3a0062018a555ebfbf6c8757e67956ae | | | Poke-nushi (offered) | |
+| 3 (ogasurfproject-jpg, no date) | A1 | cab204e9435893ca672c7f85ae2a13894ddbe84f15125506db7e0515de809e3f | | | Poke-nushi (offered) | giskard09 |
