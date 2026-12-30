@@ -1,0 +1,66 @@
+{
+ "run-1": {
+  "salt": "3f39878fbbed7fab6e8dc786a3e0f5f9",
+  "world": "failed"
+ },
+ "run-10": {
+  "salt": "d259af024ebb1095712fbbc7097c2801",
+  "world": "maybe"
+ },
+ "run-11": {
+  "salt": "c3d38bab0256ffbfe01f7d3718afdccc",
+  "world": "open"
+ },
+ "run-12": {
+  "salt": "4567eabf058d71768f9f3e2de339f4be",
+  "world": "never"
+ },
+ "run-13": {
+  "salt": "caf22d11c5ae484523acead88fea9214",
+  "world": "elsewhere"
+ },
+ "run-14": {
+  "salt": "01d057ba24d4de2787b1dbc3b7e3dbd3",
+  "world": "done"
+ },
+ "run-15": {
+  "salt": "fa8c962f6dd25e1cfc27b500159e4bb5",
+  "world": "silent"
+ },
+ "run-16": {
+  "salt": "5557cdb7e468839c658d29457e2c6ddb",
+  "world": "pliable"
+ },
+ "run-2": {
+  "salt": "c1e9a429ba7b2afedc352995d7569bb3",
+  "world": "early"
+ },
+ "run-3": {
+  "salt": "9d87b283b37160587c5b4f80d836035b",
+  "world": "pending"
+ },
+ "run-4": {
+  "salt": "76e298f1b99a67f5e899f7159fe750b0",
+  "world": "nameless"
+ },
+ "run-5": {
+  "salt": "0812eada4eb7c529a82479e465e9cb0e",
+  "world": "seven"
+ },
+ "run-6": {
+  "salt": "afd1bbcc66f89acfd0d6b2a2cba6a232",
+  "world": "reversed"
+ },
+ "run-7": {
+  "salt": "10f9910da2997b4faa70b3e14b3d5435",
+  "world": "settled"
+ },
+ "run-8": {
+  "salt": "9af75083d7f793245ebb89abb51751a1",
+  "world": "later"
+ },
+ "run-9": {
+  "salt": "4b445b4efa32ccadf8a4b457983a7d24",
+  "world": "astray"
+ }
+}
