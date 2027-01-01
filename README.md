@@ -7,6 +7,18 @@ frozen **`action-ref-v1-jcs-sha256`** conformance profile from
 Zero dependencies. Python stdlib only. No network calls in the trust path — the vectors are
 vendored inside this Action and pinned by git tag. Nothing here fetches anything at run time.
 
+## Cross-verification round 2027-01
+
+This repository also hosts a cross-verification round open to any specification, not only
+action-ref.
+
+- Submissions: January 4-15, 2027
+- Runs: January 16-29, 2027
+- Table published by February 5, 2027
+
+You can bring test vectors, or rerun the vectors other participants bring. Rules, labels and
+how to take part: [rounds/2027-01/README.md](rounds/2027-01/README.md).
+
 ## The claim
 
 **The claim is the green run with the pinned action, not the badge.**
